@@ -3,11 +3,10 @@ import { useUpdateReplyMutation } from '../../features/api/api.slice';
 type Props = {
   comment: string | undefined;
   _id: string | undefined;
-  updatedAt: Date | undefined;
   score: number;
 };
 
-const ReplyScore = ({ comment, _id, updatedAt, score }: Props) => {
+const ReplyScore = ({ comment, _id, score }: Props) => {
   const [updateReply] = useUpdateReplyMutation();
 
   const incrementScore = async () => {

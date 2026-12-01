@@ -3,11 +3,10 @@ import './commentScore.css';
 
 type Props = {
   _id: string | undefined;
-  updatedAt: Date | undefined;
   score: number;
 };
 
-const CommentScore = ({ _id, updatedAt, score }: Props) => {
+const CommentScore = ({ _id, score }: Props) => {
   const [updateComment] = useUpdateCommentMutation();
 
   const incrementScore = async () => {

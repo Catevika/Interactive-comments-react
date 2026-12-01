@@ -13,15 +13,16 @@ type Props = {
 };
 
 const ReplyCard = ({ commentId, replyId }: Props) => {
-  if (!commentId || !replyId) return <p>No reply yet!</p>;
-  const { data: reply, isLoading, isError, error } = useGetReplyQuery([commentId, replyId]);
-
+  const { data: reply, isLoading, isError, error } = useGetReplyQuery(
+    [commentId ?? '', replyId ?? ''],
+    { skip: !commentId || !replyId },
+  );
   const [edit, setEdit] = useState<boolean>(false);
   const [open, setOpen] = useState(false);
-
   const [replyUpdateShowreplyForm] = useReplyUpdateShowReplyFormMutation();
   const [deleteReply] = useDeleteReplyMutation();
 
+  if (!commentId || !replyId) return <p>No reply yet!</p>;
 
   if (isLoading) {
     return <Spinner />;
@@ -63,7 +64,7 @@ const ReplyCard = ({ commentId, replyId }: Props) => {
     <>
       <div className='comment-container'>
         <div className="comment-counter">
-          <ReplyScore comment={comment} _id={_id} updatedAt={updatedAt} score={score} />
+          <ReplyScore comment={comment} _id={_id} score={score} />
         </div>
         <div className="comment-sub-container">
           <div className="comment-name-container">
@@ -109,7 +110,7 @@ const ReplyCard = ({ commentId, replyId }: Props) => {
                 <span>{replyingTo} </span>{content}
               </div>
               : <div className="comment-content">
-                <EditReplyForm comment={comment} _id={_id} updatedAt={updatedAt} content={content} setEdit={setEdit} />
+                <EditReplyForm comment={comment} _id={_id} content={content} setEdit={setEdit} />
               </div>}
           </div>
         </div>

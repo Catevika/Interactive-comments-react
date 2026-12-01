@@ -54,7 +54,7 @@ export const apiSlice = createApi({
     }),
     updateComment: builder.mutation<Comment, Partial<Comment>>({
       query: (data) => {
-        const { _id, updatedAt, ...body } = data;
+        const { _id, updatedAt: _updatedAt, ...body } = data;
         return {
           url: `/${_id}`,
           method: 'PUT',
@@ -76,7 +76,7 @@ export const apiSlice = createApi({
     }),
     editComment: builder.mutation<Comment, Partial<Comment>>({
       query: (data) => {
-        const { _id, updatedAt, ...body } = data;
+        const { _id, updatedAt: _updatedAt, ...body } = data;
         return {
           url: `/${_id}/edit`,
           method: 'PATCH',
@@ -130,7 +130,7 @@ export const apiSlice = createApi({
     }),
     updateReply: builder.mutation<Reply, Partial<Reply>>({
       query: (data) => {
-        const { comment, _id, updatedAt, ...body } = data;
+        const { comment, _id, updatedAt: _updatedAt, ...body } = data;
         return {
           url: `/${comment}/replies/${_id}/update`,
           method: 'PUT',
@@ -141,7 +141,7 @@ export const apiSlice = createApi({
     }),
     editReply: builder.mutation<Reply, Partial<Reply>>({
       query: (reply: Reply) => {
-        const { comment, _id, updatedAt, ...body } = reply;
+        const { comment, _id, updatedAt: _updatedAt, ...body } = reply;
         return {
           url: `/${comment}/replies/${_id}/edit`,
           method: 'PATCH',

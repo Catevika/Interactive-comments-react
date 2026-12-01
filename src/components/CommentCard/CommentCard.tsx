@@ -26,14 +26,15 @@ updateLocale('en', {
 
 
 const CommentCard = ({ commentId }: { commentId: string; }) => {
-  if (!commentId) return <p>No comment yet!</p>;
-  const { data: comment, isLoading, isError, error } = useGetCommentQuery(commentId);
-
+  const { data: comment, isLoading, isError, error } = useGetCommentQuery(commentId, {
+    skip: !commentId,
+  });
   const [edit, setEdit] = useState<boolean>(false);
   const [open, setOpen] = useState(false);
-
   const [updateShowreplyForm] = useUpdateShowReplyFormMutation();
   const [deleteComment] = useDeleteCommentMutation();
+
+  if (!commentId) return <p>No comment yet!</p>;
 
   if (isLoading) {
     return <Spinner />;
@@ -76,7 +77,7 @@ const CommentCard = ({ commentId }: { commentId: string; }) => {
     <>
       <div className="comment-container">
         <div className="comment-counter">
-          <CommentScore _id={_id} updatedAt={updatedAt} score={score} />
+          <CommentScore _id={_id} score={score} />
         </div>
         <div className="comment-sub-container">
           <div className="comment-name-container">

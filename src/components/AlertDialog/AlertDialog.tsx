@@ -47,7 +47,7 @@ const AlertDialog = ({ open, setOpen, handleDeleteComment }: Props) => {
           <DialogContent>
             <DialogContentText id="alert-dialog-description">
               Are you sure you want to delete this comment ?
-              This will remove the comment and can't be undone.
+              This will remove the comment and can&apos;t be undone.
             </DialogContentText>
           </DialogContent>
           <DialogActions>

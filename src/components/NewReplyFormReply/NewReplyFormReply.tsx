@@ -16,16 +16,14 @@ const NewReplyFormReply = ({ comment, _id, showReplyForm }: Props) => {
     username: "juliusomo"
   };
 
+  const [addReply] = useAddReplyMutation();
+  const [newContent, setNewContent] = useState('');
+  const [errorDisplay, setErrorDisplay] = useState('');
+  const [replyUpdateShowreplyForm] = useReplyUpdateShowReplyFormMutation();
+
   if (!_id || !comment) {
     return <p>No Reply to update!</p>;
   }
-
-  const [addReply] = useAddReplyMutation();
-
-  const [newContent, setNewContent] = useState('');
-  const [errorDisplay, setErrorDisplay] = useState('');
-
-  const [replyUpdateShowreplyForm] = useReplyUpdateShowReplyFormMutation();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

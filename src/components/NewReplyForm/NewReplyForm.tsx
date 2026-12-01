@@ -12,16 +12,14 @@ const NewReplyForm = ({ commentId }: { commentId: string | undefined; }) => {
   };
 
   const [addReply] = useAddReplyMutation();
-
   const [newContent, setNewContent] = useState('');
   const [errorDisplay, setErrorDisplay] = useState('');
+  const { data: comment, isLoading, isError, error } = useGetCommentQuery(commentId ?? '', {
+    skip: !commentId,
+  });
+  const [updateShowreplyForm] = useUpdateShowReplyFormMutation();
 
-  if (!commentId) {
-    return 'No comment to reply to';
-  }
-
-  const { data: comment, isLoading, isError, error } = useGetCommentQuery(commentId);
-
+  if (!commentId) return 'No comment to reply to';
   if (isLoading) {
     return <Spinner />;
   }
@@ -36,8 +34,6 @@ const NewReplyForm = ({ commentId }: { commentId: string | undefined; }) => {
   if (!_id) {
     return <p>No comment to update!</p>;
   }
-
-  const [updateShowreplyForm] = useUpdateShowReplyFormMutation();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -4,12 +4,11 @@ import { useEditReplyMutation } from '../../features/api/api.slice';
 type Props = {
   comment: string | undefined;
   _id: string | undefined;
-  updatedAt: Date | undefined;
   content: string;
   setEdit: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-const EditReplyForm = ({ comment, _id, updatedAt, content, setEdit }: Props) => {
+const EditReplyForm = ({ comment, _id, content, setEdit }: Props) => {
   const [text, setText] = useState(content);
   const [editReply] = useEditReplyMutation();
 
